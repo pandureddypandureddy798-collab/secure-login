@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center justify-content-center min-vh-75 animate-fade-in">
+    <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+        <h1 class="display-3 fw-bold mb-4">Secure your identity with <span class="text-gradient">SecureAuth</span></h1>
+        <p class="lead text-muted mb-5">Next-generation authentication system featuring advanced cryptography, strict session management, and two-factor authentication to keep your data safe.</p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg rounded-pill px-5 py-3 custom-btn-primary"><i class="fa-solid fa-user-plus me-2"></i> Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3"><i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Login</a>
+        </div>
+    </div>
+    <div class="col-lg-5 offset-lg-1 d-none d-lg-block animate-fade-in delay-200">
+        <div class="card-glass p-5 text-center position-relative">
+            <div class="position-absolute top-0 start-50 translate-middle-x mt-n4">
+                <div class="bg-primary rounded-circle p-3 shadow">
+                    <i class="fa-solid fa-shield-halved fa-3x text-white"></i>
+                </div>
+            </div>
+            <h3 class="mt-4 mb-4">Enterprise Grade Security</h3>
+            <ul class="list-unstyled text-start text-muted">
+                <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i> bcrypt Password Hashing</li>
+                <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i> SQL Injection Protection</li>
+                <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i> CSRF Token Validation</li>
+                <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i> Account Lockout Mechanism</li>
+                <li><i class="fa-solid fa-check text-success me-2"></i> Optional TOTP 2FA</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock content %}

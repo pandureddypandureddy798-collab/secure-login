@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row animate-fade-in">
+    <div class="col-md-4 mb-4">
+        <div class="card-glass p-4 text-center">
+            <img src="https://ui-avatars.com/api/?name={{ current_user.fullname }}&background=random&color=fff&size=128" alt="Profile Avatar" class="rounded-circle mb-3 shadow">
+            <h3 class="fw-bold">{{ current_user.fullname }}</h3>
+            <p class="text-muted mb-1">@{{ current_user.username }}</p>
+            <p class="text-muted"><i class="fa-regular fa-envelope me-2"></i>{{ current_user.email }}</p>
+            
+            <hr class="border-secondary my-4">
+            
+            <div class="text-start">
+                <p class="mb-2"><small class="text-muted text-uppercase fw-bold">Account Status</small></p>
+                {% if current_user.two_factor_enabled %}
+                    <div class="d-flex align-items-center text-success mb-2">
+                        <i class="fa-solid fa-shield-check me-2"></i> <span>2FA Enabled</span>
+                    </div>
+                {% else %}
+                    <div class="d-flex align-items-center text-warning mb-2">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> <span>2FA Disabled</span>
+                    </div>
+                {% endif %}
+                
+                <p class="mb-0 mt-3"><small class="text-muted">Last login: {{ current_user.last_login.strftime('%Y-%m-%d %H:%M:%S UTC') if current_user.last_login else 'First login' }}</small></p>
+                <p class="mb-0"><small class="text-muted">Member since: {{ current_user.created_at.strftime('%Y-%m-%d') }}</small></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card-glass p-4 mb-4">
+            <h4 class="fw-bold mb-4">Security Settings</h4>
+            
+            <div class="d-flex justify-content-between align-items-center bg-dark p-3 rounded border border-secondary mb-3">
+                <div>
+                    <h6 class="mb-1">Two-Factor Authentication (2FA)</h6>
+                    <p class="text-muted small mb-0">Add an extra layer of security to your account.</p>
+                </div>
+                <div>
+                    {% if current_user.two_factor_enabled %}
+                        <form action="{{ url_for('disable_2fa') }}" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="return confirm('Are you sure you want to disable 2FA? This will reduce your account security.');">Disable 2FA</button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('setup_2fa') }}" class="btn btn-primary btn-sm rounded-pill px-3 custom-btn-primary">Enable 2FA</a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center bg-dark p-3 rounded border border-secondary">
+                <div>
+                    <h6 class="mb-1">Password Management</h6>
+                    <p class="text-muted small mb-0">Change your current password securely.</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('change_password') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">Change Password</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-glass p-4">
+            <h4 class="fw-bold mb-4">Recent Activity</h4>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-borderless text-muted align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Action</th>
+                            <th scope="col">Date/Time (UTC)</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fa-solid fa-right-to-bracket me-2 text-primary"></i> Account Login</td>
+                            <td>{{ current_user.last_login.strftime('%Y-%m-%d %H:%M:%S') if current_user.last_login else 'Now' }}</td>
+                            <td><span class="badge bg-success rounded-pill">Success</span></td>
+                        </tr>
+                        <tr>
+                            <td><i class="fa-solid fa-user-plus me-2 text-primary"></i> Account Created</td>
+                            <td>{{ current_user.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                            <td><span class="badge bg-success rounded-pill">Success</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
